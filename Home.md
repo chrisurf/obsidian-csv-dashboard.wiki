@@ -24,6 +24,7 @@ Install CSV Dashboard, open your first database and try the sample vault, Mia's 
 - [Your first database](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Your-first-database) — Open a CSV or start from a template, add records and set up fields.
 - [The sample vault: Mia's Kitchen](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/The-sample-vault-Mias-Kitchen) — A made-up food creator's brands, packages, collaborations and messages — linked, with a dashboard.
 - [Databases and dashboards overviews](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Databases-and-dashboards-overviews) — Find every database and dashboard of your vault, star favorites and open them in one click.
+- [Segments](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Segments) — Saved parts of your databases, like Open deals, with their counts: open, add to and share them in one click.
 
 ### [Views](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Views)
 
@@ -31,7 +32,7 @@ Browse, edit and find records as cards, in a table or in a form.
 
 - [Card view](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Card-view) — One record as a clean profile, with images, media and linked records.
 - [Table view](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Table-view) — All records at a glance: sort, edit cells in place and manage rows.
-- [Table views](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Table-views) — Save named views of the table, each with its own columns, filter and sort.
+- [Table views](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Table-views) — Make segments in the table: named parts of a database with their own columns, filter and sort.
 - [Filter records](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Filter-records) — Show only the records you need, in every view, and pin a filter to keep it.
 - [Form view](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Form-view) — Enter and edit one record, with validation and automatic saving.
 - [Form layout](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Form-layout) — Arrange fields in sections, set widths and hide what you don't need.
