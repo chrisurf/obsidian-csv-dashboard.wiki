@@ -1,0 +1,71 @@
+# Table view
+
+The table shows all records at once, like a spreadsheet. Use it to scan, sort and make quick changes — all of Mia's brands on one screen, or every collaboration with its status and dates.
+
+![All ten brands in the table view, with logos, emails, phone numbers and category chips](https://raw.githubusercontent.com/chrisurf/obsidian-csv-dashboard/main/docs/images/table.png)
+
+## Read the table
+
+- Every column header shows the field's type icon and its label.
+- The first column, **#**, shows each record's position in the file.
+- Values are formatted like on the card: links, dates, amounts, colored chips for choices, stars for ratings, a check for yes/no, small pictures for images. Long text is cut to a short preview.
+- [Relation](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Relations) columns show the linked record's name as a chip, not its ID. Click it to open that record: in the collaborations, _Nonna Rosa Pasta_ in the _Brand_ column opens that brand's card.
+- Large tables load in chunks of 150 rows while you scroll, so even thousands of rows stay quick.
+- The number of records is shown at the bottom right, such as _16 records_.
+
+![Collaborations in the table: the Brand and Package columns show linked names as chips, next to status and dates](https://raw.githubusercontent.com/chrisurf/obsidian-csv-dashboard/main/docs/images/table-relations.png)
+
+## Sort
+
+Click a column header to sort by it; an arrow shows the direction. Click again to reverse the order, a third time to go back to the order of the file. Dates sort as dates, amounts and ratings as numbers, text and choices from A to Z. Sorting only changes what you see; the file keeps its order.
+
+To see Mia's next posts first, sort the collaborations by _Post date_.
+
+## Edit a cell
+
+- **Click** a cell to select it, then **double-click** it to edit. On a touch screen, tap a cell to select it and tap it again to edit.
+- Type the new value and press **Enter**, or click elsewhere. **Escape** cancels.
+- Choices open a list to pick from, ratings show stars, dates a date picker.
+- Yes/no fields are checkboxes you tick directly, such as _Paid_.
+- Long text, multiple choice, media and relation fields have more room in the form: editing one of them opens the record in the form.
+- Invalid values aren't saved: the cell stays open and tells you what's wrong, until you fix it or press **Escape** (see [Validation and formats](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Validation-and-formats)).
+
+ID fields and fields that are [read-only](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Configure-fields#rules) can't be edited here.
+
+## Row menu
+
+Right-click a row for:
+
+- **Open as card** — show the record in the card view.
+- **Edit in form** — show the record in the form.
+- **Duplicate** — add a copy of the record right below it. The copy gets a new ID; unique fields are left empty. Handy when a brand books the same package again.
+- **Delete** — remove the record, after you confirm. This can't be undone.
+
+The menu names the record, for example _Duplicate brand_, when the database has a [record name](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Configure-fields#the-database-entry).
+
+To open a record without the menu, hover over its row number and select the open icon that appears there. The record opens as a card.
+
+## Add a record
+
+Select **New record** at the bottom left (it says _New brand_ when the record name is _Brand_), or the **+** at the top right. The new record opens in the form.
+
+## Choose the columns
+
+Which fields appear as columns is part of each field's visibility. Turn off **Show in the table** in [Configure fields](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Configure-fields#visibility) to hide a column — the long _Notes_ of every brand, for example. The columns follow the order of the field list there.
+
+For a quick choice, the **columns** button above the table ticks and orders the columns for now. To keep several sets of columns — _Open deals_ and _Payments_ for the collaborations, each with its own filter and sort — save them as [table views](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Table-views).
+
+## Filter the table
+
+Every column header has a funnel to filter by that column: tick the statuses you want to see, keep the fees above 500, or the posts going live this week. Active filters appear as chips above the table, with a count such as _4 of 16 records_. See [Filter records](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Filter-records).
+
+## Search in the table
+
+Search highlights the matching rows and can hide all others. See [Search and navigation](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Search-and-navigation#in-the-table).
+
+---
+
+<table><tr>
+<td align="left">← Previous<br><a href="https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Card-view"><b>Card view</b></a></td>
+<td align="right">Next →<br><a href="https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Table-views"><b>Table views</b></a></td>
+</tr></table>

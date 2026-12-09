@@ -1,0 +1,122 @@
+# Relations
+
+Relations link records across databases. They answer the question every small business has: **who booked what?**
+
+In Mia's Kitchen, a brand books a package, and that booking is a collaboration. So each collaboration links to one **brand** and one **package**. A message from a brand links to the **brand** and, when it's about a deal, to the **collaboration**. On a brand's card you then see every collaboration it booked and every message it sent — and you pick the brand from a list when you add a new deal.
+
+## How it works
+
+- Databases that link to each other usually live in the **same folder** — `Brands.csv`, `Packages.csv`, `Collaborations.csv` and `Messages.csv` in _Mia's Kitchen_. A relation can also link to a CSV in **another folder** of the vault; see [Databases in other folders](#databases-in-other-folders).
+- Each database has an **ID field**: a unique key for every record. Brands are numbered `1`, `2`, `3` …, collaborations `101`, `102`, `103` ….
+- A **Relation** field stores only the ID of the linked record. CSV Dashboard looks it up and shows its name.
+- A relation can link **several records**. The IDs are stored in one cell, separated by a comma and a space: `3, 5`.
+
+Here are three collaborations as they are written in `Collaborations.csv`:
+
+```csv
+id,Title,Brand,Package,Status,…
+101,Oat latte pancakes,1,1,Posted,…
+103,Iced oat matcha,1,2,Posted,…
+104,One-pan summer pasta,3,3,Posted,…
+```
+
+The _Brand_ `1` is _Bloom Oat Drinks_ in `Brands.csv`, and the _Package_ `1` is _Recipe Reel_ in `Packages.csv`. So _Oat latte pancakes_ is a recipe reel booked by Bloom Oat Drinks, and _One-pan summer pasta_ is a TikTok cook-along booked by Nonna Rosa Pasta.
+
+The file stays small and readable for any other tool. And when a brand changes its name, you change it once in `Brands.csv` — every collaboration and message shows the new name right away.
+
+## Set up a relation
+
+Often you don't have to: a column named after a CSV in the same folder — _Brand_, _brand_id_ or _Brand ID_ next to _Brands.csv_ — whose values are all IDs of that file is detected as a relation automatically. See [Automatic detection](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Automatic-detection#relations-to-sibling-files).
+
+To set one up by hand, open [Configure fields](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Configure-fields), add a field or select an existing one, and choose the type **Relation**. Then pick:
+
+- **Linked database** — any CSV file of the vault, such as _Brands_. Files in the same folder come first; files in other folders show their folder, such as _Authors — People_.
+- **Link to several records** — off for one (the brand of a collaboration), on for many (say, all brands that share a joint campaign).
+- **Shown field** — what the picker, the chips and the card show for a linked record. Leave it on **Title field** to show the brand's name, or pick another field, such as the _Contact person_.
+
+If the linked database has no ID field yet, CSV Dashboard warns you and offers **Add ID column to …**, which adds an `id` column and numbers the records. If there is no other CSV in the vault, it tells you that too.
+
+## Databases in other folders
+
+One table per kind of thing works best when every table can be reached from everywhere. Say your _Authors.csv_ lives in a folder _People_ and is also used by other notes, while _Books.csv_ is in _Home Library_. Give _Books_ a relation _Author_ and pick **Authors — People** as the linked database.
+
+- The relation remembers the file by its place in the vault, `People/Authors.csv`. A database in the same folder is remembered by its file name only, `Authors.csv`, as before.
+- Everything works the same as within a folder: the picker, the chips, the names on [dashboards](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Widget-reference), and the card of an author lists the books that link to it.
+- **Renaming or moving** a linked CSV in Obsidian keeps the relation working: CSV Dashboard updates the relation in every database that points to it, and in the moved database itself. Only the configuration line at the top of those files changes — never a record.
+- **Set it up once by hand.** [Automatic detection](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Automatic-detection#databases-in-other-folders-are-not-detected) only looks in the same folder, so a column that points to another folder is not turned into a relation by itself. Change its type to **Relation** in **Configure fields** and choose the file — that's all, and it keeps working afterwards.
+
+## IDs
+
+- The ID field is chosen in the **Database** entry of [Configure fields](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Configure-fields#the-database-entry). No ID column yet? Select **Add ID column**.
+- New records get the next ID automatically: the next number for numeric IDs (`117` after `116`), the next number with the same prefix for IDs like `C-0042`, and a short unique key otherwise.
+- IDs should never change once other records link to them. That's why CSV Dashboard fills them in for you, keeps them read-only, and hides a detected ID field from the form and the card.
+- If a cell holds an ID that doesn't exist in the linked database, the chip says so: _12 (not found)_.
+
+## Link records in the form
+
+A relation field shows the linked records as chips. Here a message is linked to the brand _Nonna Rosa Pasta_ and the collaboration _One-pan summer pasta_:
+
+![The message "When will the pasta reel go live?" in the form, with Nonna Rosa Pasta and One-pan summer pasta as chips and a Change button](https://raw.githubusercontent.com/chrisurf/obsidian-csv-dashboard/main/docs/images/form-relation.png)
+
+- Select **Link brand** (the button uses the record name of the linked database) to pick a record. Once a record is linked, the button says **Change**.
+- For a relation with several records, the button stays **Link …** and adds one more each time.
+- Select **×** on a chip to unlink, or select the chip's name to open that record.
+- Select **New brand** to create a brand that doesn't exist yet. See [Create a linked record from the form](#create-a-linked-record-from-the-form).
+
+### The picker
+
+The picker lists the records of the linked database, for example _Search Collaborations…_. Every record shows its title, its ID and its subtitle — _One-pan summer pasta_, _#104 · Posted_. Type to search: every field counts, accents don't matter and every word must match, so _pasta posted_ finds it. Records already linked to a multiple relation aren't offered again. When no record has exactly the name you typed, the last entry offers to create it: _Create “Golden Crumb Bakery”_.
+
+## Create a linked record from the form
+
+You're entering a new collaboration and the brand isn't in _Brands_ yet. You don't have to leave the form:
+
+1. Select **New brand** under the _Brand_ field — or type the name in the picker and select _Create “…”_.
+2. A small form for a new brand opens, with the name you typed already filled in. Fill in what you know. Required fields and the rules of each field are checked as usual.
+3. Select **Create brand**. The brand is saved in `Brands.csv` with the next ID and linked to the collaboration right away.
+
+Your collaboration stays where it was, with everything you typed — saved or not. **Cancel** closes the small form without creating anything. The small form works the same on a phone.
+
+The button is only there when the linked database has an ID field, because the link stores the new record's ID.
+
+## Linked records in the table
+
+In the table, relation columns show the linked records as chips with the icon of their database. Click one to open that record as a card.
+
+![The Collaborations table with Brand and Package as linked chips, the status and the dates](https://raw.githubusercontent.com/chrisurf/obsidian-csv-dashboard/main/docs/images/table-relations.png)
+
+## Linked records on the card — the other direction
+
+A collaboration stores its brand. But the brand's card shows its collaborations too: under the fields, every database that links here gets a section with its records. That's where you see **who booked what**.
+
+![The card of Little Green Grocer with Collaborations (2) — Farmers' market salad and Autumn grocery haul — and Messages (2)](https://raw.githubusercontent.com/chrisurf/obsidian-csv-dashboard/main/docs/images/card-related.png)
+
+- Each section has the name and icon of the other database, with the number of linked records in a small badge — _Collaborations_ and _Messages_, two each.
+- Each record shows its title, a date, its subtitle and an amount when it has them, and its status as a colored chip.
+- Select a record to open it.
+- _Nothing linked yet._ means no record links here so far.
+
+The same works everywhere: a package's card lists the collaborations that booked it — _Recipe Reel_ shows _Oat latte pancakes_, _Farmers' market salad_, _Pumpkin gnocchi_ and _New Year brunch_. A collaboration's card lists the messages about it.
+
+## Create a linked record with +
+
+Each section on the card has a **+**. Select it to create a new record that is already linked to this one. On the card of _Little Green Grocer_, **+** next to _Collaborations_ opens a new collaboration with _Brand_ set to _Little Green Grocer_ — you only fill in the rest. **+** next to _Messages_ does the same for a new message.
+
+The new record opens in the form as a draft: it's saved when it's valid, or when you select **Save**. See [The form](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Form-view).
+
+## Show values of the linked record
+
+A **Lookup** field shows a value of the linked record next to your own fields: the country of a book's author, or the email address of the brand a collaboration belongs to. The value stays in one place — in _Authors_ or _Brands_ — and every lookup shows the current value. See [Lookup](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Field-types#lookup).
+
+Lookups work everywhere values are used: you can [filter the table](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Filter-records#lookup-columns) by _Author country_ with the funnel in its header, sort by it, and on a dashboard group a chart by it or write `where: Author country = Italy`. A lookup compares like the field it shows — a number as a number, a date as a date, a choice by its choices. Through a relation with several links it has several values and behaves like a multiple choice.
+
+## Relations on dashboards
+
+[Charts and lists](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Widget-reference) on a dashboard show the linked record's name, not its ID. The chart _Earnings by brand_ groups the collaborations by _Brand_ and lists _Nonna Rosa Pasta_, _Bloom Oat Drinks_ …, and the list _Next posts_ shows the brand and the package of each upcoming post. A relation that links several records counts once for each of them. [Lookups](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Widget-reference#lookups) let a widget group or filter by a value of the linked record, such as the author's country.
+
+---
+
+<table><tr>
+<td align="left">← Previous<br><a href="https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Images-audio-and-video"><b>Images, audio and video</b></a></td>
+<td align="right">Next →<br><a href="https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Dashboards"><b>Dashboards</b></a></td>
+</tr></table>
