@@ -9,11 +9,12 @@ Every database opens in one view and switches between three at the top: **Card**
 - **[Form view](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Form-view)** — Enter and edit one record, with validation and automatic saving.
 - **[Form layout](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Form-layout)** — Arrange fields in sections, set widths and hide what you don't need.
 - **[Search and navigation](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Search-and-navigation)** — Find records across all fields and step through them.
+- **[Undo changes](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Undo-changes)** — Take back any change with one tap: a field, a ticked box, a deleted record.
 - **[On iPhone, iPad and Android](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/On-iPhone-iPad-and-Android)** — Every view on a phone, made for touch.
 
 ---
 
 <table><tr>
-<td align="left">← Previous<br><a href="https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Segments"><b>Segments</b></a></td>
+<td align="left">← Previous<br><a href="https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Everyday-work"><b>Everyday work</b></a></td>
 <td align="right">Next →<br><a href="https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Card-view"><b>Card view</b></a></td>
 </tr></table>

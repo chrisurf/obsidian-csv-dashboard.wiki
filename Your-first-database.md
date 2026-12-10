@@ -51,7 +51,7 @@ Select **Configure fields** (the sliders icon) to rename fields, change their ty
 
 In the CSV file itself. When CSV Dashboard saves the file, it adds one line at the top that holds the field types, the form layout and the relations, so the database travels with the file. [Your data stays a CSV](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Your-data-stays-a-CSV) explains the details.
 
-Next: look around [the sample vault](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/The-sample-vault-Mias-Kitchen), where four databases are already linked.
+Next: look around [the sample vault](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/The-sample-vault-Mias-Kitchen), where four databases are already linked — or set up your own, one task at a time, in [Step by step](https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Step-by-step).
 
 ---
 

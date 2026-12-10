@@ -8,6 +8,14 @@
 - [Databases and dashboards overviews](Databases-and-dashboards-overviews)
 - [Segments](Segments)
 
+**[Step by step](Step-by-step)**
+
+- [How it fits together](How-it-fits-together)
+- [Set up a database](Set-up-a-database)
+- [Link two databases](Link-two-databases)
+- [Build a dashboard](Build-a-dashboard)
+- [Everyday work](Everyday-work)
+
 **[Views](Views)**
 
 - [Card view](Card-view)
@@ -17,6 +25,7 @@
 - [Form view](Form-view)
 - [Form layout](Form-layout)
 - [Search and navigation](Search-and-navigation)
+- [Undo changes](Undo-changes)
 - [On iPhone, iPad and Android](On-iPhone-iPad-and-Android)
 
 **[Fields and relations](Fields-and-relations)**

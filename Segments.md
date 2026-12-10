@@ -69,5 +69,5 @@ The command _Open segment…_ lists every segment of every database, such as _Op
 
 <table><tr>
 <td align="left">← Previous<br><a href="https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Databases-and-dashboards-overviews"><b>Databases and dashboards overviews</b></a></td>
-<td align="right">Next →<br><a href="https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Views"><b>Views</b></a></td>
+<td align="right">Next →<br><a href="https://github.com/chrisurf/obsidian-csv-dashboard/wiki/Step-by-step"><b>Step by step</b></a></td>
 </tr></table>
