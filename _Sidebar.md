@@ -41,6 +41,7 @@
 
 - [How dashboards work](How-dashboards-work)
 - [Widget reference](Widget-reference)
+- [Example dashboards](Example-dashboards)
 - [Clickable filters](Clickable-filters)
 - [Create a dashboard](Create-a-dashboard)
 
