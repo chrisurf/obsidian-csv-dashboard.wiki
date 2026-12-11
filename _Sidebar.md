@@ -5,6 +5,7 @@
 - [Install CSV Dashboard](Install-CSV-Dashboard)
 - [Your first database](Your-first-database)
 - [The sample vault: Mia's Kitchen](The-sample-vault-Mias-Kitchen)
+- [Example: a home library](Example-a-home-library)
 - [Databases and dashboards overviews](Databases-and-dashboards-overviews)
 - [Segments](Segments)
 
